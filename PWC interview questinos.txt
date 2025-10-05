@@ -1,0 +1,29 @@
+CUSTOMER_ID CUSTOMER_NAME EMAIL JOIN_DATE STATUS
+ 
+101 John Smith john@gmail.com 2021-02-01 Active
+ 
+ 
+2. TRANSACTION_LOG (Oracle)
+ 
+TXN_ID CUSTOMER_ID TXN_DATE AMOUNT TXN_TYPE
+ 
+5001 101 2024-06-01 150.00 Subscription
+ 
+ 
+The transformed data is loaded into this target table in Snowflake:
+ 
+CUSTOMER_BILLING_SUMMARY (Snowflake Target)
+| CUSTOMER_ID | CUSTOMER_NAME | TOTAL_AMOUNT | LAST_TXN_DATE | TXN_COUNT | EMAIL_VALID |
+ 
+Transformation Rules:
+ 
+1. Aggregate TOTAL_AMOUNT and TXN_COUNT per customer from the TRANSACTION_LOG.
+ 
+ 
+2. Get the most recent transaction date as LAST_TXN_DATE.
+ 
+ 
+3. Fetch CUSTOMER_NAME and EMAIL from CUSTOMER_MASTER.
+ 
+ 
+4. Add a new derived column: EMAIL_VALID = 'Yes' if email has @ and .com, else 'No'.
